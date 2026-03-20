@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuestPass — Live Demo Dashboard</title>
+  <meta name="description" content="Run the QuestPass live demo: launch a quest, simulate attendee scans, watch rewards unlock, and show the judges what Solana speed feels like." />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="aurora"></div>
+    <div class="aurora alt"></div>
+
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a class="brand" href="../">
+          <img src="../assets/logo.png" alt="Mushee logo" />
+          <div>
+            <strong>Mushee</strong>
+            <span>QuestPass</span>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="../launch/">Launch site</a>
+          <a href="../">Pre-launch</a>
+        </nav>
+        <div class="nav-cta">
+          <a class="btn btn-secondary" href="../launch/">Back to platform story</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="demo-hero">
+      <div class="container">
+        <div class="section-head reveal visible" style="margin-bottom:20px;">
+          <div>
+            <span class="kicker">Interactive event simulation</span>
+            <h2>Run QuestPass like a live room.</h2>
+          </div>
+          <p>
+            This is the real demo surface: launch the quest, simulate attendee scans, watch the feed and leaderboard move,
+            and unlock the next reward stage in front of the judges.
+          </p>
+        </div>
+
+        <div class="demo-shell">
+          <aside class="demo-card reveal visible">
+            <span class="kicker">Control room</span>
+            <h3>Operator actions</h3>
+            <p>
+              Trigger the moments you want the room to see. Everything here is built to make the pitch feel live instead of narrated.
+            </p>
+
+            <div class="control-stack">
+              <button id="launchQuest" class="btn btn-primary control-btn">
+                <span>Launch live quest</span>
+                <span>↗</span>
+              </button>
+              <button id="simulateClaim" class="btn btn-secondary control-btn">
+                <span>Simulate attendee scan</span>
+                <span>◎</span>
+              </button>
+              <button id="burstClaim" class="btn btn-secondary control-btn">
+                <span>Trigger crowd burst</span>
+                <span>⚡</span>
+              </button>
+              <button id="unlockStage" class="btn btn-secondary control-btn">
+                <span>Unlock next stage</span>
+                <span>▲</span>
+              </button>
+              <button id="resetDemo" class="btn btn-ghost control-btn">
+                <span>Reset experience</span>
+                <span>↺</span>
+              </button>
+            </div>
+
+            <div class="chip-row">
+              <span class="chip">Solana-ready</span>
+              <span class="chip">Claim flow</span>
+              <span class="chip">Leaderboards</span>
+              <span class="chip">Unlock logic</span>
+            </div>
+
+            <div class="helper-note">
+              Suggested on-stage flow: launch the quest, trigger one scan, show the reward confirmation on the phone,
+              then hit stage unlock and explain how sponsor logic or VIP access can sit on top.
+            </div>
+
+            <div class="link-line">
+              <a href="../launch/">Read the platform story</a>
+              <a href="../">View the pre-launch entry</a>
+            </div>
+          </aside>
+
+          <section class="demo-card hero-dashboard reveal visible">
+            <div class="top-strip">
+              <div>
+                <span class="kicker">Live operator screen</span>
+                <h3 id="questTitle" style="margin-top:14px;">Birmingham Build Lab Quest</h3>
+                <p id="questSub">Live on Solana · Entry Claim</p>
+              </div>
+              <div class="meta">
+                <span class="status-pill" id="liveStatus">Live quest online</span>
+                <span class="chip" data-stage-label>Stage 1 · Entry Claim</span>
+              </div>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-box">
+                <span class="label">Total claims</span>
+                <strong data-total-claims>128</strong>
+              </div>
+              <div class="stat-box">
+                <span class="label">Unique wallets</span>
+                <strong data-unique-wallets>91</strong>
+              </div>
+              <div class="stat-box">
+                <span class="label">Avg latency</span>
+                <strong data-latency>0.38s</strong>
+              </div>
+              <div class="stat-box">
+                <span class="label">Sponsor unlocks</span>
+                <strong data-sponsor-unlocks>12</strong>
+              </div>
+            </div>
+
+            <div class="dashboard-grid">
+              <div class="qr-stage">
+                <span class="kicker">Scannable live entry</span>
+                <div class="qr-block">
+                  <div class="qr-grid" aria-label="Quest QR pattern"></div>
+                  <div class="qr-copy">
+                    <h2><span data-reward-name>Build Lab Pass</span></h2>
+                    <p>
+                      Every scan routes an attendee into the reward flow, logs participation, updates score, and keeps the event alive.
+                    </p>
+                    <div class="stack-list" style="margin-top:0;">
+                      <div class="stack-item">
+                        <div class="icon-tile">✓</div>
+                        <div>
+                          <strong>Instant confirmation</strong>
+                          <p>Show the claim moment immediately so the speed is visible, not theoretical.</p>
+                        </div>
+                      </div>
+                      <div class="stack-item">
+                        <div class="icon-tile">+</div>
+                        <div>
+                          <strong>Rank and reward motion</strong>
+                          <p>Each scan changes the room: points move, the feed updates, and the leaderboard tightens.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="inline-note">
+                      <span class="dot"></span>
+                      <span data-unlock-copy>Builder Badge challenge opens at 150 claims.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="quest-timeline">
+                  <div class="timeline-step">
+                    <strong>Stage 1 · Entry Claim</strong>
+                    Scan in and receive the Build Lab Pass.
+                  </div>
+                  <div class="timeline-step">
+                    <strong>Stage 2 · Signal Stage</strong>
+                    Reward logic upgrades into Builder Badge questing.
+                  </div>
+                  <div class="timeline-step">
+                    <strong>Stage 3 · Momentum Stage</strong>
+                    Premium sponsor or VIP unlocks trigger for top participants.
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <span class="kicker">Live activity</span>
+                <div class="feed" id="activityFeed"></div>
+
+                <div class="demo-footer">
+                  <div class="micro-card">
+                    <span class="label">Engagement lanes</span>
+                    <div class="bars">
+                      <div class="bar">
+                        <div class="bar-head"><span>Quest momentum</span><span>active</span></div>
+                        <div class="bar-track"><div class="bar-fill"></div></div>
+                      </div>
+                      <div class="bar">
+                        <div class="bar-head"><span>Attendee conversion</span><span>strong</span></div>
+                        <div class="bar-track"><div class="bar-fill"></div></div>
+                      </div>
+                      <div class="bar">
+                        <div class="bar-head"><span>Sponsor activation</span><span>growing</span></div>
+                        <div class="bar-track"><div class="bar-fill"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="micro-card">
+                    <span class="label">Event log</span>
+                    <div class="logline" id="logline"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="demo-card mobile-card reveal visible">
+            <span class="kicker">Attendee mobile view</span>
+            <h3>Claim confirmation surface</h3>
+            <p>
+              This is the handheld side of the experience the judges can instantly understand.
+            </p>
+
+            <div class="phone">
+              <div class="phone-top">
+                <div class="notch"></div>
+              </div>
+              <div class="phone-screen">
+                <div class="badge-pass">
+                  <span class="status-pill" id="phoneStatus">Claim confirmed</span>
+
+                  <div class="claim-badge">
+                    <span class="label">Unlocked reward</span>
+                    <strong id="mobileReward">Build Lab Pass</strong>
+                    <span>Issued to <strong id="mobileUser" style="color:#fff;">Ava Turner</strong> with live event scoring and onchain claim confirmation.</span>
+                  </div>
+
+                  <div class="badge-stats">
+                    <div class="row">
+                      <span>Wallet</span>
+                      <strong id="mobileWallet">9Rk2...Qf8</strong>
+                    </div>
+                    <div class="row">
+                      <span>Points</span>
+                      <strong id="mobilePoints">50 pts</strong>
+                    </div>
+                    <div class="row">
+                      <span>Rank</span>
+                      <strong id="mobileRank">#3</strong>
+                    </div>
+                    <div class="row">
+                      <span>Stage</span>
+                      <strong id="mobileStage">Stage 1</strong>
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="kicker">Leaderboard</span>
+                    <div class="leaderboard" id="leaderboard"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="cta-band reveal" style="margin-top:22px;">
+          <h3>Use this demo to make Solana feel physical.</h3>
+          <p>
+            Launch one claim in front of the judges, then tell them the bigger story: QuestPass makes event participation measurable, portable, rewarding, and programmable.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-secondary" href="../launch/">Read product story</a>
+            <a class="btn btn-ghost" href="../">Return to pre-launch</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span><strong>Mushee QuestPass</strong> — interactive live demo dashboard.</span>
+        <span>© <span data-year></span> Mushee</span>
+      </div>
+    </footer>
+  </div>
+  <script src="../assets/main.js"></script>
+  <script src="../assets/demo.js"></script>
+</body>
+</html>
